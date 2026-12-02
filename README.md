@@ -8,31 +8,6 @@ Extends [Omnissa.Horizon.Helper](https://developer.omnissa.com/horizon-powercli/
 - `Omnissa.VimAutomation.HorizonView`
 - `Omnissa.Horizon.Helper` (download from [Omnissa Developer](https://developer.omnissa.com/horizon-powercli/))
 
-## Installation
-
-Copy the `Omnissa.Horizon.Helper.Extended` folder to a path in `$env:PSModulePath`, then:
-
-```powershell
-Import-Module Omnissa.Horizon.Helper.Extended   # imports required modules first
-Connect-HVServer -Server <connection server>
-Get-Command -Module Omnissa.Horizon.Helper.Extended
-```
-
-## Functions
-
-| Area | Functions |
-|---|---|
-| Objects / permissions | Get-HVADDomainInfo, Get-HVUserOrGroupSummary, Get-HVRoleInfo, Get-HVAccessGroupInfo, New-HVPermisson |
-| Desktop pools | Get-HVMachineToPushImage, Set-HVPoolGIVM |
-| Sessions | Send-HVSessionMessage, Disconnect-HVSession |
-| Event database / logging | Set-HVEventDatabase, Set-HVEventSettings, Set-HVFileLog |
-| vCenter Server | New-HVvCenterServer, Remove-HVvCenterServer |
-| Domain accounts | New-HVDomainAccount, Remove-HVDomainAccount |
-| Global settings / policies | Set-HVGlobalSettingsGeneral, Set-HVGlobalPolicies |
-| Other | Set-HVCEIP |
-
-Use `Get-Help <function> -Full` for details.
-
 ## Overrides
 
 - **Set-HVEventDatabase** replaces the cmdlet of the same name from `Omnissa.Horizon.Helper`
@@ -56,6 +31,21 @@ It is session-only (re-apply after a new session or `Import-Module -Force`) and 
 .\Patch-HVHelperGetMapEntry.ps1 -ModulePath 'D:\Modules\Omnissa.Horizon.Helper'          # apply
 .\Patch-HVHelperGetMapEntry.ps1 -ModulePath 'D:\Modules\Omnissa.Horizon.Helper' -Revert  # revert
 ```
+
+## Functions
+
+| Area | Functions |
+|---|---|
+| Objects / permissions | Get-HVADDomainInfo, Get-HVUserOrGroupSummary, Get-HVRoleInfo, Get-HVAccessGroupInfo, New-HVPermisson |
+| Desktop pools | Get-HVMachineToPushImage, Set-HVPoolGIVM |
+| Sessions | Send-HVSessionMessage, Disconnect-HVSession |
+| Event database / logging | Set-HVEventDatabase, Set-HVEventSettings, Set-HVFileLog |
+| vCenter Server | New-HVvCenterServer, Remove-HVvCenterServer |
+| Domain accounts | New-HVDomainAccount, Remove-HVDomainAccount |
+| Global settings / policies | Set-HVGlobalSettingsGeneral, Set-HVGlobalPolicies |
+| Other | Set-HVCEIP |
+
+Use `Get-Help <function> -Full` for details.
 
 ## Example Scripts
 
