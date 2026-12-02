@@ -53,5 +53,5 @@ Usage examples are in the `Example Scripts` folder.
 
 ## Tested against
 
-- Horizon Connection Server 8.8
+- Horizon Connection Server 2212 (8.8) - 2609.1 (8.20)
 - PowerShell 5.1

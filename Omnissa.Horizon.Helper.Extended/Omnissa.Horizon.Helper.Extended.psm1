@@ -57,7 +57,7 @@ function Get-MapEntry {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -155,7 +155,7 @@ function Get-HVUserOrGroupSummary {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -222,7 +222,7 @@ function Get-HVRoleInfo {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -282,7 +282,7 @@ function Get-HVAccessGroupInfo {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -776,7 +776,7 @@ function Set-HVCEIP {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -939,7 +939,7 @@ function Set-HVEventDatabase {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -1054,7 +1054,7 @@ function Set-HVEventSettings {
       Version                     : 1.0
   
       ===Tested Against Environment====
-      Horizon Connection Server Version : 8.8
+      Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
       PowerCLI Version            : PowerCLI 12.7
       PowerShell Version          : 5.1
   #>
@@ -1163,7 +1163,7 @@ function Set-HVFileLog {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -1325,7 +1325,7 @@ function New-HVvCenterServer {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 2111, 2303
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
@@ -1521,7 +1521,7 @@ function Remove-HVvCenterServer {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 2111, 2303
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
@@ -1604,7 +1604,7 @@ function New-HVDomainAccount {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -1711,7 +1711,7 @@ function Remove-HVDomainAccount {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
@@ -1949,7 +1949,7 @@ function Set-HVGlobalSettingsGeneral {
       Version                     : 1.0
   
       ===Tested Against Environment====
-      Horizon Connection Server Version : 8.8
+      Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
       PowerCLI Version            : PowerCLI 6.5.1
       PowerShell Version          : 5.1
   #>
@@ -2549,7 +2549,7 @@ Function Set-HVGlobalPolicies {
     Version                     : 1.0
 
     ===Tested Against Environment====
-    Horizon Connection Server Version : 8.8
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
     PowerCLI Version            : PowerCLI 12.7
     PowerShell Version          : 5.1
   #>
