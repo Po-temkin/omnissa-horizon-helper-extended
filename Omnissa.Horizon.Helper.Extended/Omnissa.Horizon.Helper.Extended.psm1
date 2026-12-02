@@ -58,7 +58,7 @@ function Get-MapEntry {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
 
@@ -82,6 +82,41 @@ function Get-MapEntry {
 #region Public functions
 
 function Get-HVADDomainInfo {
+
+  <#
+  .SYNOPSIS
+    Gets AD domain information from the Horizon Connection Server
+
+  .DESCRIPTION
+    Returns the AD domain object registered on the Horizon Connection Server,
+    found by its DNS name or NetBIOS name. Use one of the parameters, not both.
+
+  .PARAMETER DNSName
+    DNS name of the AD domain
+
+  .PARAMETER NetBIOSName
+    NetBIOS name of the AD domain
+
+  .PARAMETER HvServer
+    View API service object of Connect-HVServer cmdlet.
+    If not specified, the first connection from $Global:DefaultHVServers is used.
+
+  .EXAMPLE
+    Get-HVADDomainInfo -DNSName 'domain.local'
+
+  .EXAMPLE
+    Get-HVADDomainInfo -NetBIOSName 'DOMAIN'
+
+  .NOTES
+    Author                      : Roman Kovalev
+    Author email                : kovalevomik@gmail.com
+    Version                     : 1.0
+
+    ===Tested Against Environment====
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
+    PowerCLI Version            : PowerCLI 13.1
+    PowerShell Version          : 5.1
+  #>
   param(
     [Parameter(Mandatory = $false)]
     [string]
@@ -125,7 +160,7 @@ function Get-HVADDomainInfo {
   }
   
   end {
-    return $ADDomainInfo
+    $ADDomainInfo
     [System.gc]::collect()
   }
 }
@@ -156,7 +191,7 @@ function Get-HVUserOrGroupSummary {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
 
@@ -193,7 +228,7 @@ function Get-HVUserOrGroupSummary {
   }
   
   end {
-    return $ADUserOrGroupSummaryView
+    $ADUserOrGroupSummaryView
     [System.gc]::collect()
   }
 }
@@ -223,7 +258,7 @@ function Get-HVRoleInfo {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
 
@@ -253,7 +288,7 @@ function Get-HVRoleInfo {
   }
   
   end {
-    return $RoleInfo
+    $RoleInfo
     [System.gc]::collect()
   }
 }
@@ -283,7 +318,7 @@ function Get-HVAccessGroupInfo {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
 
@@ -313,7 +348,7 @@ function Get-HVAccessGroupInfo {
   }
   
   end {
-    return $AccessGroupInfo
+    $AccessGroupInfo
     [System.gc]::collect()
   }
 }
@@ -337,6 +372,16 @@ function New-HVPermisson {
 
   .EXAMPLE
     New-HVPermisson -UserOrGroupName 'DOMAIN\VDI-Admins' -RoleName 'Administrators'
+
+  .NOTES
+    Author                      : Roman Kovalev
+    Author email                : kovalevomik@gmail.com
+    Version                     : 1.0
+
+    ===Tested Against Environment====
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
+    PowerCLI Version            : PowerCLI 13.1
+    PowerShell Version          : 5.1
   #>
   
   param(
@@ -392,6 +437,16 @@ function Get-HVMachineToPushImage {
 
   .EXAMPLE
     Get-HVMachineToPushImage -Mask 'hrz'
+
+  .NOTES
+    Author                      : Roman Kovalev
+    Author email                : kovalevomik@gmail.com
+    Version                     : 1.0
+
+    ===Tested Against Environment====
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
+    PowerCLI Version            : PowerCLI 13.1
+    PowerShell Version          : 5.1
   #>
   
   param(
@@ -426,7 +481,7 @@ function Get-HVMachineToPushImage {
   }
   
   end {
-    return $Machines
+    $Machines
     [System.gc]::collect()
   }
 }
@@ -477,6 +532,16 @@ function Set-HVPoolGIVM {
     Set-HVPoolGIVM -PoolName 'InstantPool' -GIVMName 'GoldenImage-Win11' -SnapName 'Snap_2026-03' -NumCPU 4 -CPS 2 -RamMB 8192 -LogoffSetting FORCE_LOGOFF
 
     Pushes the snapshot and overrides the clones to 4 vCPUs (2 cores/socket) and 8 GB RAM, forcing active users to log off
+
+  .NOTES
+    Author                      : Roman Kovalev
+    Author email                : kovalevomik@gmail.com
+    Version                     : 1.0
+
+    ===Tested Against Environment====
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
+    PowerCLI Version            : PowerCLI 13.1
+    PowerShell Version          : 5.1
   #>
   
   param(
@@ -612,6 +677,16 @@ function Send-HVSessionMessage {
 
   .EXAMPLE
     Send-HVSessionMessage -SessionIDs $SessionIDs -Type 'INFO' -Message 'This is a test message'
+
+  .NOTES
+    Author                      : Roman Kovalev
+    Author email                : kovalevomik@gmail.com
+    Version                     : 1.0
+
+    ===Tested Against Environment====
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
+    PowerCLI Version            : PowerCLI 13.1
+    PowerShell Version          : 5.1
   #>
   
   param(
@@ -686,6 +761,16 @@ function Disconnect-HVSession {
 
   .EXAMPLE
     Disconnect-HVSession -SessionIDs $SessionIDs
+
+  .NOTES
+    Author                      : Roman Kovalev
+    Author email                : kovalevomik@gmail.com
+    Version                     : 1.0
+
+    ===Tested Against Environment====
+    Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
+    PowerCLI Version            : PowerCLI 13.1
+    PowerShell Version          : 5.1
   #>
   
   param(
@@ -777,7 +862,7 @@ function Set-HVCEIP {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
   
@@ -891,7 +976,7 @@ function Set-HVCEIP {
   }
   
   end {
-    return $updates
+    $updates
     [System.gc]::collect()
   }
 }
@@ -940,7 +1025,7 @@ function Set-HVEventDatabase {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
 
@@ -1055,7 +1140,7 @@ function Set-HVEventSettings {
   
       ===Tested Against Environment====
       Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-      PowerCLI Version            : PowerCLI 12.7
+      PowerCLI Version            : PowerCLI 13.1
       PowerShell Version          : 5.1
   #>
   
@@ -1164,7 +1249,7 @@ function Set-HVFileLog {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
   
@@ -1605,7 +1690,7 @@ function New-HVDomainAccount {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
   
@@ -1712,7 +1797,7 @@ function Remove-HVDomainAccount {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
   
@@ -1950,7 +2035,7 @@ function Set-HVGlobalSettingsGeneral {
   
       ===Tested Against Environment====
       Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-      PowerCLI Version            : PowerCLI 6.5.1
+      PowerCLI Version            : PowerCLI 13.1
       PowerShell Version          : 5.1
   #>
   [CmdletBinding(
@@ -2550,7 +2635,7 @@ Function Set-HVGlobalPolicies {
 
     ===Tested Against Environment====
     Horizon Connection Server Version : 2212 (8.8) - 2609.1 (8.20)
-    PowerCLI Version            : PowerCLI 12.7
+    PowerCLI Version            : PowerCLI 13.1
     PowerShell Version          : 5.1
   #>
   
