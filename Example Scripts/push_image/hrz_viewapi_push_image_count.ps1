@@ -10,6 +10,11 @@ $Config.PSObject.Properties | ForEach-Object {
     Set-Variable -Name $_.Name -Value $_.Value -Scope Global
 }
 
+if (-not $PoolSpecs) {
+    Write-Error "PoolSpecs is empty or missing in '$Path'"
+    return
+}
+
 # Clean variables
 $hvServer = $null
 $hvServices = $null

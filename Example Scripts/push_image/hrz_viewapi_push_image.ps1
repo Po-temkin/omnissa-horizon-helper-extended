@@ -10,6 +10,11 @@ $Config.PSObject.Properties | ForEach-Object {
     Set-Variable -Name $_.Name -Value $_.Value -Scope Global
 }
 
+if (-not $PoolSpecs) {
+    Write-Error "PoolSpecs is empty or missing in '$Path'"
+    return
+}
+
 # Clean vars
 $hvServer = $null
 $hvServices = $null
@@ -81,10 +86,15 @@ else {
     return
 }
 foreach ($Item in $PoolListArray) {
-    $Compute = $PoolSpecs | Where-Object { $Item -like "*$($_.Mask)*" }
-    if ($Compute) {
-        Set-HVPoolGIVM -PoolName $Item -GIVMName $GIVMName -SnapName $SnapName -NumCPU $Compute.NumCPU -CPS $Compute.CPS -RamMB $Compute.RamMB
+    $Compute = @($PoolSpecs | Where-Object { $Item -like "*$($_.Mask)*" })
+    if ($Compute.Count -eq 0) {
+        Write-Warning "Pool '$Item' does not match any PoolSpecs mask. Skipping"
+        continue
     }
-    
+    if ($Compute.Count -gt 1) {
+        Write-Warning "Pool '$Item' matches several PoolSpecs masks: $($Compute.Mask -join ', '). Each pool must match exactly one mask. Skipping"
+        continue
+    }
+    Set-HVPoolGIVM -PoolName $Item -GIVMName $GIVMName -SnapName $SnapName -NumCPU $Compute[0].NumCPU -CPS $Compute[0].CPS -RamMB $Compute[0].RamMB
 }
 Disconnect-HVServer -Server * -Confirm:$false

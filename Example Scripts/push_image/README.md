@@ -35,19 +35,81 @@ All pools selected in one run must have the same prefix.
 
 ## Scripts
 
-All scripts prompt for a Connection Server from `HVServers` and credentials, and disconnect at the end.
+### Common behaviour
 
-| Script | What it does |
-|---|---|
-| `hrz_viewapi_push_image.ps1` | Select pools, a GIVM and its snapshot, then schedule push image with `Set-HVPoolGIVM`, applying CPU/RAM from the matching `PoolSpecs` entry |
-| `hrz_viewapi_push_image_count.ps1` | Count machines with a scheduled push image (`PUSH_IMAGE` / `SCHEDULED`) per `PoolSpecs` mask |
-| `hrz_viewapi_push_image_send_message.ps1` | Send a message from `Messages` to users on machines waiting for push image. Prompts for date (default today) and time (default `22:00`) |
-| `hrz_viewapi_push_image_logoff_sesssions.ps1` | Force log off all sessions on machines waiting for push image |
-| `hrz_viewapi_push_image_logoff_sessions_bytime.ps1` | Force log off only **disconnected** sessions older than the entered threshold (hours) on machines waiting for push image |
+All scripts:
 
-Logoff and message scripts ask for confirmation (`Y/N`) before acting. Sessions that ended in the
-meantime are skipped with a short reason, e.g. `SessionNotActiveException`.
+1. Load `hrz_push_image.json` and turn its top-level keys into variables. Stop if `PoolSpecs` is empty.
+2. Show `HVServers` and ask for a Connection Server name and credentials.
+3. Connect with `Connect-HVServer`; stop if the connection fails.
+4. Do their work, then disconnect from all Horizon servers.
 
+"Machines waiting for push image" below means machines returned by `Get-HVMachineToPushImage`:
+operation `PUSH_IMAGE` in state `SCHEDULED`, with the name containing a `PoolSpecs` mask.
+Every mask from `PoolSpecs` is queried and the results are combined.
+
+Logoff and message scripts ask for confirmation (`Y/N`) before acting. Each session is handled
+separately: if one fails (e.g. the user logged off in the meantime), a warning with a short reason
+such as `SessionNotActiveException` is shown, the session is counted as skipped and the script goes on.
+A summary of processed and skipped items is printed at the end.
+
+### hrz_viewapi_push_image.ps1
+
+Schedules push image for one or more instant-clone pools.
+
+1. Lists all pools (`Get-HVPool`) and asks for pool names, comma-separated.
+2. Builds the prefix from the pool names (first two dash-separated parts). All selected pools must
+   have the same prefix, otherwise the script stops.
+3. Searches all vCenter servers for golden images whose name starts with prefix + `GIVMs.Postfix`
+   and that have at least one snapshot. Asks to choose one.
+4. Lists the snapshots of the chosen GIVM and asks to choose one.
+5. For each selected pool finds the `PoolSpecs` entry whose mask is contained in the pool name and
+   calls `Set-HVPoolGIVM` with that entry's `NumCPU`, `CPS` and `RamMB`.
+
+Notes:
+
+- Push image is scheduled with the `Set-HVPoolGIVM` defaults: `WAIT_FOR_LOGOFF`, no vTPM.
+  Only `WAIT_FOR_LOGOFF` without vTPM was tested.
+- Each mask is expected to match only one pool. A pool that matches no mask, or several masks,
+  is skipped with a warning.
+
+### hrz_viewapi_push_image_count.ps1
+
+Read-only. For each `PoolSpecs` mask, prints the mask and the number of machines waiting for push
+image, then the total. Use it to track progress of a push.
+
+### hrz_viewapi_push_image_send_message.ps1
+
+Sends a message to users on machines waiting for push image.
+
+1. Asks for a date (default: today, `dd.MM.yyyy`) and time (default: `22:00`) and replaces
+   `{DateFull}` in `Messages` with `<date> <time>`.
+2. Shows the messages with indexes and asks which one to send.
+3. Finds machines waiting for push image, shows the count and the selected text, asks for confirmation.
+4. Sends the message with type `WARNING` (`Send-HVSessionMessage`) to every machine that has a session.
+   Machines without a session are skipped.
+
+### hrz_viewapi_push_image_logoff_sesssions.ps1
+
+Force logs off every session on machines waiting for push image, regardless of session state or age.
+Machines without a session are skipped. Uses `Disconnect-HVSession` (forced logoff).
+
+Use it at the deadline, when users had time to log off themselves.
+
+### hrz_viewapi_push_image_logoff_sessions_bytime.ps1
+
+Force logs off only stale **disconnected** sessions on machines waiting for push image.
+Active sessions are never touched.
+
+1. Asks for a threshold in hours.
+2. Finds machines waiting for push image.
+3. Gets all sessions (`Get-HVGlobalSession`) in state `DISCONNECTED` and keeps those disconnected
+   at least threshold hours ago.
+4. Matches these sessions to the machines by session ID and shows how many will be logged off.
+5. After confirmation, force logs off each matched session.
+
+Disconnected sessions without a disconnect time cannot be aged. The script reports them and leaves
+them in `$SessionsNoDate` for manual review.
 
 ## Typical cycle
 
@@ -60,4 +122,4 @@ meantime are skipped with a short reason, e.g. `SessionNotActiveException`.
 ## Encoding
 
 Keep `hrz_viewapi_push_image_send_message.ps1` in UTF-8 with BOM, and save `hrz_push_image.json` in UTF-8
-if messages are not in English. The config is read with `-Encoding UTF8`.
+if messages are not in English. `send_message` reads the config with `-Encoding UTF8`.
