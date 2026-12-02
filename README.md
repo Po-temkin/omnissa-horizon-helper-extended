@@ -18,6 +18,21 @@ The functions were written by the author; the code was reviewed and validated wi
   `Omnissa.Horizon.Helper.Extended\Set-HVEventDatabase`.
 - **Get-MapEntry** (private) accepts `$null` for `-Value`. It affects only this module's functions.
 
+## Usage
+
+1. Download or clone the repository and put it anywhere.
+2. Patch the original module (see below).
+3. Run the example scripts from their folder. They load the extension by a relative path
+   (`$PSScriptRoot\..\..\Omnissa.Horizon.Helper.Extended`), so no installation is needed.
+
+Or install the module like any other: copy the `Omnissa.Horizon.Helper.Extended` folder to a path in
+`$env:PSModulePath` and import it by name. In that case edit the `Import-Module` line in the example
+scripts accordingly:
+
+```powershell
+Import-Module 'Omnissa.Horizon.Helper.Extended' -DisableNameChecking -Force
+```
+
 ## Patching the original module (recommended)
 
 I developed and tested this module with `Omnissa.Horizon.Helper` patched by
