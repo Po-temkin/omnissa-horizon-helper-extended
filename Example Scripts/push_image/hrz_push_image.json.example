@@ -1,0 +1,19 @@
+{
+    "PoolSpecs": [
+        { "Mask": "site1-hrz-vd", "NumCPU": "2", "CPS": "2", "RamMB": "6144" },
+        { "Mask": "site2-hrz-vd", "NumCPU": "4", "CPS": "4", "RamMB": "8192" },
+        { "Mask": "site3-hrz-vd", "NumCPU": "2", "CPS": "2", "RamMB": "8192" }
+    ],
+    "HVServers": [
+        { "Name": "site1-hrz-cs01.domain1.com", "Cust": "DOMAIN1" },
+        { "Name": "site2-hrz-cs01.domain1.com", "Cust": "DOMAIN1" },
+        { "Name": "site3-hrz-cs01.domain2.com", "Cust": "DOMAIN2" }
+    ],
+    "GIVMs": [
+        { "Postfix": "-givm*" }
+    ],
+    "Messages": [
+        "A software update is available. To install it yourself, log off and log back in. The automatic update will start on {DateFull} and will not affect machines that are already updated. If the update is not installed, your session will be forcibly logged off at the specified time. Save your work to avoid data loss.",
+        "A software update is available. To install it yourself, log off and log back in. The automatic update will start in 15 minutes and will not affect machines that are already updated. If the update is not installed, your session will be forcibly logged off at the specified time. Save your work to avoid data loss."
+    ]
+}
