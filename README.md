@@ -20,9 +20,10 @@ The functions were written by the author; the code was reviewed and validated wi
 
 ## Patching the original module (recommended)
 
-This module was developed and tested with `Omnissa.Horizon.Helper` patched by
-`Patch-HVHelperGetMapEntry.ps1` (project root). Apply the patch to get the behaviour
-the module was designed for. Keep an untouched copy of the original module as a backup.
+I developed and tested this module with `Omnissa.Horizon.Helper` patched by
+`Patch-HVHelperGetMapEntry.ps1` (project root). The original module does not allow `$null`
+values in updates, which breaks some usages, e.g. clearing a property. Apply the patch if you
+want it to work as I expected. Keep an untouched copy of the original module as a backup.
 
 The patch replaces the private `Get-MapEntry` inside `Omnissa.Horizon.Helper` so its cmdlets
 (`Set-HVPool`, `Set-HVFarm`, `Set-HVMachine`, `Set-HVGlobalEntitlement`, `Set-HVGlobalSettings`)
