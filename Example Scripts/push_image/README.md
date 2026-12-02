@@ -16,9 +16,9 @@ Copy `hrz_push_image.json.example` to `hrz_push_image.json` (next to the scripts
 
 | Key | Used by | Description |
 |---|---|---|
-| `PoolSpecs` | push_image, count, logoff_sessions_bytime | Pool name mask and compute for the clones: `NumCPU`, `CPS` (cores per socket), `RamMB`. Mask is matched as *contains*, no wildcards |
+| `PoolSpecs` | all | Pool name mask and compute for the clones: `NumCPU`, `CPS` (cores per socket), `RamMB`. Mask is matched as *contains*, no wildcards |
 | `HVServers` | all | Connection Servers shown for selection. `Cust` is a free label |
-| `GIVMs` | push_image | `Postfix` appended to the pool prefix to find golden images (`-like`, wildcards allowed) |
+| `GIVMs` | push_image | `Postfix` appended to the pool prefix to find golden images. Matched as *starts with*, no wildcards |
 | `Messages` | send_message | Message texts. `{DateFull}` is replaced with the date and time entered at run |
 
 ### Naming convention
@@ -28,7 +28,7 @@ dash-separated parts of the pool name:
 
 ```
 Pool : site1-hrz-vd01   -> prefix 'site1-hrz'
-GIVM : site1-hrz-givm*  -> prefix + GIVMs.Postfix
+GIVM : site1-hrz-givm01 -> starts with prefix + GIVMs.Postfix ('site1-hrz-givm')
 ```
 
 All pools selected in one run must have the same prefix.
@@ -48,8 +48,6 @@ All scripts prompt for a Connection Server from `HVServers` and credentials, and
 Logoff and message scripts ask for confirmation (`Y/N`) before acting. Sessions that ended in the
 meantime are skipped with a short reason, e.g. `SessionNotActiveException`.
 
-`send_message` and `logoff_sesssions` use a hardcoded `$Mask` at the top of the script - adjust it
-to your pool names.
 
 ## Typical cycle
 

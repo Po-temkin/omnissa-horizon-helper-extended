@@ -22,8 +22,6 @@ $Spacer = '----------'
 $InputColor = 'Magenta'
 $OutputColor = 'Cyan'
 
-# Define vars dynamnic
-$Mask = 'gbp-hrz-vd'
 
 $HVServers | Format-Table | Out-Host
 

@@ -29,8 +29,6 @@ $InputColor = 'Magenta'
 $OutputColor = 'Cyan'
 $Type = 'WARNING'
 
-# Define vars dynamic
-$Mask = 'p-hrz-vd'
 
 Write-Host 'Enter date to use in message:' -ForegroundColor $InputColor
 $Date = Read-Host
@@ -71,7 +69,10 @@ if (-not $hvServer) {
 
 $hvServices = $hvServer.ExtensionData
 
-$Machines = Get-HVMachineToPushImage -Mask $Mask
+$Machines = @()
+foreach ($Item in $PoolSpecs) {
+    $Machines += Get-HVMachineToPushImage -Mask $Item.Mask
+}
 Write-Host "Found $($Machines.Count) machines with 'PUSH_IMAGE' status" -ForegroundColor $OutputColor
 Write-Host "The message below will be sent to the users:" -ForegroundColor $OutputColor
 Write-Host "$Message"

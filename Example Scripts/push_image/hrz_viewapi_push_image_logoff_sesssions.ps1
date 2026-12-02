@@ -22,8 +22,6 @@ $Spacer = '----------'
 $InputColor = 'Magenta'
 $OutputColor = 'Cyan'
 
-# Define vars dynamic
-$Mask = 'p-hrz-vd'
 
 $HVServers | Format-Table | Out-Host
 
@@ -41,7 +39,10 @@ if (-not $hvServer) {
 $hvServices = $hvServer.ExtensionData
 
 Write-Host "Using '$($hvServer.Name)'"
-$Machines = Get-HVMachineToPushImage -Mask $Mask
+$Machines = @()
+foreach ($Item in $PoolSpecs) {
+    $Machines += Get-HVMachineToPushImage -Mask $Item.Mask
+}
 if ($Machines) {
     Write-Host "Found $($Machines.Count) machines with 'PUSH_IMAGE' status"
     #Write-Host "Machine names are: '$($Machines.Data.Name -join ', ')'"

@@ -10,7 +10,7 @@
         { "Name": "site3-hrz-cs01.domain2.com", "Cust": "DOMAIN2" }
     ],
     "GIVMs": [
-        { "Postfix": "-givm*" }
+        { "Postfix": "-givm" }
     ],
     "Messages": [
         "A software update is available. To install it yourself, log off and log back in. The automatic update will start on {DateFull} and will not affect machines that are already updated. If the update is not installed, your session will be forcibly logged off at the specified time. Save your work to avoid data loss.",

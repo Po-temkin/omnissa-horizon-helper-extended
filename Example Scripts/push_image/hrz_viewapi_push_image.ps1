@@ -53,7 +53,7 @@ Write-Host "GIVM list found using '$PrefixFull' as name prefix:"
 $vcIds = $hvServices.VirtualCenter.VirtualCenter_List().Id
 $BaseImages = @()
 foreach ($Item in $vcIds) {
-    $BaseImagesTemp = $hvServices.BaseImageVm.BaseImageVm_List($Item, $null) | Where-Object { ($_.IncompatibleReasons.NoSnapshots -eq $false) -and ($_.Name -like $PrefixFull) }
+    $BaseImagesTemp = $hvServices.BaseImageVm.BaseImageVm_List($Item, $null) | Where-Object { ($_.IncompatibleReasons.NoSnapshots -eq $false) -and ($_.Name -like "$PrefixFull*") }
     $BaseImages += $BaseImagesTemp
 }
 if ($BaseImages) {
