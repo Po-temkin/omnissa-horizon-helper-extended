@@ -3,6 +3,8 @@
 Additional advanced functions for the Omnissa Horizon View API.
 Extends [Omnissa.Horizon.Helper](https://developer.omnissa.com/horizon-powercli/) - it does **not** include or modify it.
 
+The functions were written by the author; the code was reviewed and validated with the help of AI.
+
 ## Requirements
 
 - `Omnissa.VimAutomation.HorizonView`
